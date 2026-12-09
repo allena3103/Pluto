@@ -10,6 +10,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { config } from "dotenv";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { CHAT_ERROR_TEXT, CHAT_TIMEOUT_TEXT, handleChat, type ChatDeps, type RunAgentFn } from "./chat-handler";
+import { QUOTA_TEXT, allowAllQuota } from "./rate-limit";
 import { createSmsMagicLink } from "./sms-magic-link";
 
 const envFile = fileURLToPath(new URL("../.env.local", import.meta.url));
@@ -53,12 +54,12 @@ describe("handleChat without a database", () => {
   } as unknown as PlutoDb;
 
   it("is 401 with no user", async () => {
-    const res = await handleChat(chatRequest({ message: "hi" }), { db, userId: null, appUrl: APP });
+    const res = await handleChat(chatRequest({ message: "hi" }), { db, userId: null, appUrl: APP, quota: allowAllQuota });
     expect(res.status).toBe(401);
   });
 
   it("is 400 on a bad body", async () => {
-    const deps: ChatDeps = { db, userId: "11111111-1111-4111-8111-111111111111", appUrl: APP };
+    const deps: ChatDeps = { db, userId: "11111111-1111-4111-8111-111111111111", appUrl: APP, quota: allowAllQuota };
     expect((await handleChat(chatRequest("nope"), deps)).status).toBe(400);
     expect((await handleChat(chatRequest({ message: "" }), deps)).status).toBe(400);
     expect((await handleChat(chatRequest({ message: "hi", sessionId: "not-a-uuid" }), deps)).status).toBe(400);
@@ -156,7 +157,7 @@ describe.skipIf(SKIP_DB_TESTS)("handleChat with the local database", () => {
     const runSpy = vi.fn(citingAgent());
     const res = await handleChat(
       chatRequest({ message: "what's in my History 105 notes about the printing press", model: "evil-model" }),
-      { db: a.client, userId: a.id, appUrl: APP, runAgent: runSpy },
+      { db: a.client, userId: a.id, appUrl: APP, quota: allowAllQuota, runAgent: runSpy },
     );
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("application/x-ndjson");
@@ -210,7 +211,7 @@ describe.skipIf(SKIP_DB_TESTS)("handleChat with the local database", () => {
     const again = await handleChat(chatRequest({ sessionId: done.sessionId, message: "and page 4?" }), {
       db: a.client,
       userId: a.id,
-      appUrl: APP,
+      appUrl: APP, quota: allowAllQuota,
       runAgent: runSpy,
     });
     const againEvents = await readEvents(again);
@@ -223,7 +224,7 @@ describe.skipIf(SKIP_DB_TESTS)("handleChat with the local database", () => {
       await handleChat(chatRequest({ message: "printing press" }), {
         db: a.client,
         userId: a.id,
-        appUrl: APP,
+        appUrl: APP, quota: allowAllQuota,
         runAgent: citingAgent(),
       }),
     );
@@ -234,12 +235,12 @@ describe.skipIf(SKIP_DB_TESTS)("handleChat with the local database", () => {
     const foreign = await handleChat(chatRequest({ sessionId: done.sessionId, message: "show me" }), {
       db: b.client,
       userId: b.id,
-      appUrl: APP,
+      appUrl: APP, quota: allowAllQuota,
       runAgent: runAgentB,
     });
     const missing = await handleChat(
       chatRequest({ sessionId: "99999999-9999-4999-8999-999999999999", message: "show me" }),
-      { db: b.client, userId: b.id, appUrl: APP, runAgent: runAgentB },
+      { db: b.client, userId: b.id, appUrl: APP, quota: allowAllQuota, runAgent: runAgentB },
     );
     expect(foreign.status).toBe(404);
     expect(missing.status).toBe(404);
@@ -260,7 +261,7 @@ describe.skipIf(SKIP_DB_TESTS)("handleChat with the local database", () => {
       ],
     });
     const events = await readEvents(
-      await handleChat(chatRequest({ message: "make me a study guide" }), { db: a.client, userId: a.id, appUrl: APP, runAgent: asking }),
+      await handleChat(chatRequest({ message: "make me a study guide" }), { db: a.client, userId: a.id, appUrl: APP, quota: allowAllQuota, runAgent: asking }),
     );
     expect(events.map((e) => e.type)).toEqual(["text", "questions", "done"]);
     const done = events.at(-1);
@@ -285,7 +286,7 @@ describe.skipIf(SKIP_DB_TESTS)("handleChat with the local database", () => {
     const res = await handleChat(chatRequest({ message: "printing press stop test" }), {
       db: a.client,
       userId: a.id,
-      appUrl: APP,
+      appUrl: APP, quota: allowAllQuota,
       runAgent: stopped,
       signal: stopper.signal,
     });
@@ -310,7 +311,7 @@ describe.skipIf(SKIP_DB_TESTS)("handleChat with the local database", () => {
         input.signal?.addEventListener("abort", () => resolve({ text: "late", citations: [] }));
       });
     const events = await readEvents(
-      await handleChat(chatRequest({ message: "hi" }), { db: a.client, userId: a.id, appUrl: APP, runAgent: slow, timeoutMs: 50 }),
+      await handleChat(chatRequest({ message: "hi" }), { db: a.client, userId: a.id, appUrl: APP, quota: allowAllQuota, runAgent: slow, timeoutMs: 50 }),
     );
     expect(events).toEqual([{ type: "error", message: CHAT_TIMEOUT_TEXT }]);
   });
@@ -320,7 +321,7 @@ describe.skipIf(SKIP_DB_TESTS)("handleChat with the local database", () => {
       throw new Error("permission denied for table profiles");
     };
     const events = await readEvents(
-      await handleChat(chatRequest({ message: "hi" }), { db: a.client, userId: a.id, appUrl: APP, runAgent: broken }),
+      await handleChat(chatRequest({ message: "hi" }), { db: a.client, userId: a.id, appUrl: APP, quota: allowAllQuota, runAgent: broken }),
     );
     expect(events).toEqual([{ type: "error", message: CHAT_ERROR_TEXT }]);
   });
@@ -330,5 +331,53 @@ describe.skipIf(SKIP_DB_TESTS)("handleChat with the local database", () => {
     expect(own).toMatch(new RegExp(`^${APP}/open/[A-Za-z0-9_-]+$`));
     const foreign = await createSmsMagicLink({ admin: service, studentId: b.id, appUrl: APP }, { fileId, page: 3 });
     expect(foreign).toBeNull();
+  });
+});
+
+describe("handleChat daily quota", () => {
+  const db = {
+    from() {
+      throw new Error("must not query");
+    },
+  } as unknown as PlutoDb;
+  const USER = "11111111-1111-4111-8111-111111111111";
+
+  it("charges the signed-in student with the IP hash before anything else", async () => {
+    const quota = vi.fn(async () => ({ allowed: false as const, reason: "user" as const, firstRefusal: true }));
+    const runAgent = vi.fn();
+    const res = await handleChat(chatRequest({ message: "hi" }), {
+      db,
+      userId: USER,
+      appUrl: APP,
+      quota,
+      ipHash: "a".repeat(64),
+      runAgent: runAgent as unknown as RunAgentFn,
+    });
+    expect(res.status).toBe(429);
+    expect(await res.json()).toEqual({ error: QUOTA_TEXT.user });
+    expect(quota).toHaveBeenCalledWith({ studentId: USER, ipHash: "a".repeat(64) });
+    expect(runAgent).not.toHaveBeenCalled();
+  });
+
+  it("is 429 for the IP and global limits", async () => {
+    for (const reason of ["ip", "global"] as const) {
+      const quota = vi.fn(async () => ({ allowed: false as const, reason, firstRefusal: false }));
+      const res = await handleChat(chatRequest({ message: "hi" }), { db, userId: USER, appUrl: APP, quota });
+      expect(res.status).toBe(429);
+      expect(await res.json()).toEqual({ error: QUOTA_TEXT[reason] });
+    }
+  });
+
+  it("is 503 when the quota check is down (fails closed)", async () => {
+    const quota = vi.fn(async () => ({ allowed: false as const, reason: "unavailable" as const, firstRefusal: false }));
+    const res = await handleChat(chatRequest({ message: "hi" }), { db, userId: USER, appUrl: APP, quota });
+    expect(res.status).toBe(503);
+  });
+
+  it("does not charge a bad request or a signed-out caller", async () => {
+    const quota = vi.fn(allowAllQuota);
+    await handleChat(chatRequest({ message: "" }), { db, userId: USER, appUrl: APP, quota });
+    await handleChat(chatRequest({ message: "hi" }), { db, userId: null, appUrl: APP, quota });
+    expect(quota).not.toHaveBeenCalled();
   });
 });

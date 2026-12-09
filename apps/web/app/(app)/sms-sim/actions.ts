@@ -2,6 +2,7 @@
 
 import { llmFromEnv } from "@/lib/agent-reply";
 import { isJudgeUser } from "@/lib/judge";
+import { quotaFor } from "@/lib/rate-limit";
 import { simulateInboundSms, type SimResult } from "@/lib/sms-inbound";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -24,11 +25,12 @@ export async function sendSimMessage(fromNumber: string, content: string): Promi
 
   const appUrl = process.env.APP_URL;
   if (!appUrl) return { ok: false, error: "Server is not configured." };
+  const llm = llmFromEnv(process.env.PLUTO_LLM);
 
   try {
     return await simulateInboundSms(
       { viewerId: data.user.id, fromNumber, content },
-      { createAdmin: createAdminClient, appUrl, llm: llmFromEnv(process.env.PLUTO_LLM) },
+      { createAdmin: createAdminClient, appUrl, llm, quota: (admin) => quotaFor(llm, admin) },
     );
   } catch (err) {
     console.error("sms sim failed:", err instanceof Error ? err.message : "unknown error");

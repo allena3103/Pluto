@@ -2,6 +2,7 @@ import { DeepLink } from "@pluto/core/contract";
 import type { PlutoDb } from "@pluto/core/context";
 import { describe, expect, it, vi } from "vitest";
 import { handleAgentReply, secretMatches, withLink, type AgentReplyDeps, type RunAgentFn } from "./agent-reply";
+import { QUOTA_TEXT, allowAllQuota } from "./rate-limit";
 
 const SECRET = "test-internal-secret";
 const STUDENT = "11111111-1111-4111-8111-111111111111";
@@ -31,6 +32,7 @@ function deps(overrides: Partial<AgentReplyDeps> = {}): AgentReplyDeps {
     expectedSecret: SECRET,
     appUrl: APP,
     llm: "mock",
+    quota: () => allowAllQuota,
     createAdmin: () => fakeAdmin,
     runAgent: citingAgent(),
     createSmsMagicLink: vi.fn(async () => MAGIC),
@@ -140,5 +142,31 @@ describe("POST /api/agent/reply", () => {
     const res = await handleAgentReply(request({ studentId: STUDENT, text: "hi", channel: "web" }), deps({ runAgent }));
     expect(res.status).toBe(500);
     expect(await res.json()).toEqual({ error: "Reply failed." });
+  });
+});
+
+describe("POST /api/agent/reply daily quota", () => {
+  it("charges the student from the body and is 429 over the limit, without running the agent", async () => {
+    const check = vi.fn(async () => ({ allowed: false as const, reason: "global" as const, firstRefusal: true }));
+    const quota = vi.fn(() => check);
+    const runAgent = citingAgent();
+    const res = await handleAgentReply(request({ studentId: STUDENT, text: "hi", channel: "web" }), deps({ quota, runAgent }));
+    expect(res.status).toBe(429);
+    expect(await res.json()).toEqual({ error: QUOTA_TEXT.global });
+    expect(quota).toHaveBeenCalledWith(fakeAdmin);
+    expect(check).toHaveBeenCalledWith({ studentId: STUDENT });
+    expect(runAgent).not.toHaveBeenCalled();
+  });
+
+  it("is 503 when the quota check is down", async () => {
+    const check = vi.fn(async () => ({ allowed: false as const, reason: "unavailable" as const, firstRefusal: false }));
+    const res = await handleAgentReply(request({ studentId: STUDENT, text: "hi", channel: "sms" }), deps({ quota: () => check }));
+    expect(res.status).toBe(503);
+  });
+
+  it("never charges a caller without the secret", async () => {
+    const quota = vi.fn(() => allowAllQuota);
+    await handleAgentReply(request({ studentId: STUDENT, text: "hi", channel: "web" }, "wrong"), deps({ quota }));
+    expect(quota).not.toHaveBeenCalled();
   });
 });

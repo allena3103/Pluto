@@ -230,6 +230,17 @@ export function useChatStream() {
             return;
           }
 
+          if (response.status === 429 || response.status === 503) {
+            // Daily limit or quota check down. The server sends a fixed, friendly sentence.
+            const payload = (await response.json().catch(() => null)) as { error?: unknown } | null;
+            const errText =
+              typeof payload?.error === "string" && payload.error.length <= 200
+                ? payload.error
+                : "Pluto can't answer right now. Try again later.";
+            failAssistant(assistantId, text, errText);
+            return;
+          }
+
           if (!response.ok) {
             const errText =
               response.status === 404

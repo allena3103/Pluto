@@ -6,6 +6,7 @@ import {
 } from "@pluto/agent";
 import { makeToolContext, type PlutoDb } from "@pluto/core/context";
 import { CHAT_STREAM_CONTENT_TYPE, ChatRequest, ChatStreamEvent } from "@pluto/core/contract";
+import { QUOTA_TEXT, type QuotaCheck } from "./rate-limit";
 import { saveChatNote } from "./saved-notes";
 
 export type RunAgentFn = typeof defaultRunAgent;
@@ -17,6 +18,10 @@ export type ChatDeps = {
   userId: string | null;
   appUrl: string | undefined;
   llm?: "mock" | "gemini";
+  /** Daily model-call quota. Required so no caller can forget it; tests pass `allowAllQuota`. */
+  quota: QuotaCheck;
+  /** Keyed hash of the client IP (see `clientIpHash`), or null when unknown. */
+  ipHash?: string | null;
   runAgent?: RunAgentFn;
   /** Whole agent call budget. */
   timeoutMs?: number;
@@ -126,6 +131,12 @@ export async function handleChat(request: Request, deps: ChatDeps): Promise<Resp
   if (!parsed.success) return json({ error: "Body must be { sessionId?, message }." }, 400);
   const { message } = parsed.data;
   const db = deps.db;
+
+  // Charged before any row is written or the model runs. Refused calls cost nothing.
+  const decision = await deps.quota({ studentId, ipHash: deps.ipHash });
+  if (!decision.allowed) {
+    return json({ error: QUOTA_TEXT[decision.reason] }, decision.reason === "unavailable" ? 503 : 429);
+  }
 
   let sessionId: string;
   let history: AgentHistoryItem[] = [];

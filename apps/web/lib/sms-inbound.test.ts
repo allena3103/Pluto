@@ -18,6 +18,7 @@ import {
   type SmsInboundDeps,
   type SmsWebhookDeps,
 } from "./sms-inbound";
+import { QUOTA_TEXT, allowAllQuota } from "./rate-limit";
 
 const SECRET = "test-sendblue-secret";
 const APP = "http://localhost:3404";
@@ -70,6 +71,7 @@ function unitDeps(phones: Record<string, string> = {}, overrides: Partial<SmsInb
     appUrl: APP,
     provider: "simulator",
     llm: "mock",
+    quota: () => allowAllQuota,
     sendSms,
     recordInboundSms,
     runAgent,
@@ -288,7 +290,7 @@ describe.skipIf(SKIP_DB_TESTS)("sms inbound with the local stack", () => {
   let since = "";
 
   function dbDeps(): SmsInboundDeps {
-    return { createAdmin: () => service, appUrl: APP, provider: "simulator", llm: "mock" };
+    return { createAdmin: () => service, appUrl: APP, provider: "simulator", llm: "mock", quota: () => allowAllQuota };
   }
 
   beforeAll(async () => {
@@ -376,5 +378,44 @@ describe.skipIf(SKIP_DB_TESTS)("sms inbound with the local stack", () => {
     const outbound = (rows.data ?? []).filter((r) => r.direction === "outbound");
     expect(outbound.length).toBeGreaterThanOrEqual(1);
     expect(outbound.at(-1)!.body).toMatch(/\/open\/[A-Za-z0-9_-]+$/);
+  });
+});
+
+describe("processInboundSms daily quota (no database)", () => {
+  const FROM = "+15555550100";
+
+  it("sends one notice on the first refusal and does not run the agent", async () => {
+    const check = vi.fn(async () => ({ allowed: false as const, reason: "user" as const, firstRefusal: true }));
+    const u = unitDeps({ [FROM]: STUDENT }, { quota: () => check });
+    const result = await processInboundSms({ from_number: FROM, content: "what is due?" }, u.deps);
+    expect(result).toMatchObject({ outcome: "limited", reply: QUOTA_TEXT.user, studentId: STUDENT, sent: true });
+    expect(check).toHaveBeenCalledWith({ studentId: STUDENT });
+    expect(u.sendSms).toHaveBeenCalledTimes(1);
+    expect(u.runAgent).not.toHaveBeenCalled();
+  });
+
+  it("stays silent on later refusals the same day", async () => {
+    const check = vi.fn(async () => ({ allowed: false as const, reason: "global" as const, firstRefusal: false }));
+    const u = unitDeps({ [FROM]: STUDENT }, { quota: () => check });
+    const result = await processInboundSms({ from_number: FROM, content: "again?" }, u.deps);
+    expect(result).toEqual({ outcome: "limited", studentId: STUDENT });
+    expect(u.sendSms).not.toHaveBeenCalled();
+    expect(u.runAgent).not.toHaveBeenCalled();
+  });
+
+  it("tells the student when the quota check is down", async () => {
+    const check = vi.fn(async () => ({ allowed: false as const, reason: "unavailable" as const, firstRefusal: false }));
+    const u = unitDeps({ [FROM]: STUDENT }, { quota: () => check });
+    const result = await processInboundSms({ from_number: FROM, content: "hi" }, u.deps);
+    expect(result).toMatchObject({ outcome: "limited", reply: QUOTA_TEXT.unavailable });
+    expect(u.runAgent).not.toHaveBeenCalled();
+  });
+
+  it("does not charge unknown numbers or LINK codes", async () => {
+    const quota = vi.fn(() => allowAllQuota);
+    const u = unitDeps({}, { quota });
+    await processInboundSms({ from_number: "+14135550199", content: "hi" }, u.deps);
+    await processInboundSms({ from_number: "+14135550177", content: "LINK ABC234" }, u.deps);
+    expect(quota).not.toHaveBeenCalled();
   });
 });

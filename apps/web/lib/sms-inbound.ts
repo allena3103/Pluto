@@ -12,6 +12,7 @@ import {
 } from "@pluto/core/sms";
 import { secretMatches, withLink } from "./agent-reply";
 import { buildPlanRequest, findRecentCrunchAlert, isYesReply } from "./crunch-plan";
+import { QUOTA_TEXT, type QuotaCheck } from "./rate-limit";
 import { consumeLinkCode as defaultConsumeLinkCode } from "./phone-link";
 import { createSmsMagicLink as defaultCreateSmsMagicLink } from "./sms-magic-link";
 
@@ -46,6 +47,7 @@ export type InboundOutcome =
   | "linked"
   | "link_failed"
   | "unknown_number"
+  | "limited"
   | "answered";
 
 export type InboundResult = {
@@ -64,6 +66,8 @@ export type SmsInboundDeps = {
   appUrl: string;
   provider: SmsProvider;
   llm?: "mock" | "gemini";
+  /** Daily model-call quota, built on the service-role client. Tests pass `() => allowAllQuota`. */
+  quota: (admin: PlutoDb) => QuotaCheck;
   env?: NodeJS.ProcessEnv;
   fetch?: typeof fetch;
   runAgent?: typeof defaultRunAgent;
@@ -192,6 +196,16 @@ export async function processInboundSms(payload: InboundPayload, deps: SmsInboun
   const { studentId } = student;
   const record = deps.recordInboundSms ?? defaultRecordInboundSms;
   await record(admin, { studentId, from, body: content || "(empty message)", provider: deps.provider });
+
+  // SMS shares the student's daily quota with web chat. Over the limit, the student gets one
+  // notice a day and every later text that day is answered with silence (no model, no send).
+  const decision = await deps.quota(admin)({ studentId });
+  if (!decision.allowed) {
+    if (decision.reason !== "unavailable" && !decision.firstRefusal) return { outcome: "limited", studentId };
+    const notice = QUOTA_TEXT[decision.reason];
+    const sent = await replyToStudent(deps, admin, studentId, from, notice);
+    return { outcome: "limited", reply: notice, studentId, sent };
+  }
 
   const ctx = makeToolContext({ db: admin, studentId, appUrl: deps.appUrl });
   const runAgent = deps.runAgent ?? defaultRunAgent;

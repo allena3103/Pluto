@@ -2,6 +2,7 @@ import type { PlutoDb } from "@pluto/core/context";
 import { describe, expect, it, vi } from "vitest";
 import { buildPlanRequest, findRecentCrunchAlert, isYesReply, weekEndOf } from "./crunch-plan";
 import { processInboundSms, type SmsInboundDeps } from "./sms-inbound";
+import { allowAllQuota } from "./rate-limit";
 
 const STUDENT = "11111111-1111-4111-8111-111111111111";
 const NOW = new Date("2026-11-14T20:00:00Z");
@@ -88,6 +89,7 @@ describe("processInboundSms yes hook (no database)", () => {
       createAdmin: () => admin,
       appUrl: "http://localhost:3603",
       provider: "simulator",
+      quota: () => allowAllQuota,
       llm: "mock",
       runAgent: runAgent as unknown as SmsInboundDeps["runAgent"],
       sendSms: vi.fn(async () => ({ ok: true as const, provider: "simulator" as const, id: "m" })),
