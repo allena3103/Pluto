@@ -3,6 +3,7 @@ import { runAgent as defaultRunAgent } from "@pluto/agent";
 import type { PlutoDb } from "@pluto/core/context";
 import { makeToolContext } from "@pluto/core/context";
 import { AgentReplyRequest, AgentReplyResponse, DeepLink, INTERNAL_SECRET_HEADER } from "@pluto/core/contract";
+import { QUOTA_TEXT, type QuotaCheck } from "./rate-limit";
 import { createSmsMagicLink as defaultCreateSmsMagicLink } from "./sms-magic-link";
 
 export type RunAgentFn = typeof defaultRunAgent;
@@ -14,6 +15,8 @@ export type AgentReplyDeps = {
   createAdmin: () => PlutoDb;
   appUrl: string | undefined;
   llm?: "mock" | "gemini";
+  /** Daily model-call quota, built on the service-role client. Tests pass `() => allowAllQuota`. */
+  quota: (admin: PlutoDb) => QuotaCheck;
   runAgent?: RunAgentFn;
   createSmsMagicLink?: typeof defaultCreateSmsMagicLink;
 };
@@ -70,6 +73,10 @@ export async function handleAgentReply(request: Request, deps: AgentReplyDeps): 
 
   try {
     const admin = deps.createAdmin();
+    const decision = await deps.quota(admin)({ studentId });
+    if (!decision.allowed) {
+      return json({ error: QUOTA_TEXT[decision.reason] }, decision.reason === "unavailable" ? 503 : 429);
+    }
     const ctx = makeToolContext({ db: admin, studentId, appUrl: deps.appUrl });
     const runAgent = deps.runAgent ?? defaultRunAgent;
     // `model` is never taken from the request. The agent reads GEMINI_MODEL itself.

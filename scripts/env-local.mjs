@@ -103,8 +103,9 @@ if (hosted) {
     CANVAS_MODE: "live",
     PLUTO_LLM: "gemini",
     SMS_PROVIDER: "sendblue",
-    PLUTO_DEMO_MCP_URL_ENABLED: "1",
   });
+  // The URL-token MCP route stays off unless PROD_PLUTO_DEMO_MCP_URL_ENABLED=1 is set on purpose.
+  if (secrets.PROD_PLUTO_DEMO_MCP_URL_ENABLED !== "1") env.PLUTO_DEMO_MCP_URL_ENABLED = "";
   secretsNote += ", production settings";
 }
 

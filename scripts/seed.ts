@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import pg from "pg";
 import { loadLocalEnv, repoRoot, requireEnv } from "./lib/env";
+import { assertHostedPasswords, exampleValues } from "./lib/hosted-guard";
 import type { PlutoDb } from "@pluto/core/context";
 import { seedLectureFiles } from "./lib/seed-files";
 import { DEMO_STUDENT_ID, OTHER_STUDENT_ID } from "./lib/seed-ids";
@@ -114,6 +115,14 @@ async function setDemoPhone(admin: SupabaseClient): Promise<void> {
 export async function main(): Promise<void> {
   loadLocalEnv();
   const dbUrl = requireEnv("SUPABASE_DB_URL");
+  // seed.sql writes the public .env.example passwords first, so a hosted project must get real ones.
+  const passwordNames = ["DEMO_STUDENT_PASSWORD", "OTHER_STUDENT_PASSWORD"] as const;
+  assertHostedPasswords({
+    script: "seed",
+    supabaseUrl: requireEnv("NEXT_PUBLIC_SUPABASE_URL"),
+    passwords: Object.fromEntries(passwordNames.map((name) => [name, process.env[name]])),
+    forbidden: exampleValues(repoRoot, passwordNames),
+  });
 
   await runSeedSql(dbUrl);
   console.log("seed: supabase/seed.sql applied");

@@ -7,6 +7,7 @@ import { config } from "dotenv";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createLinkCode } from "./phone-link";
 import { processInboundSms, type SmsInboundDeps } from "./sms-inbound";
+import { allowAllQuota } from "./rate-limit";
 
 const envFile = fileURLToPath(new URL("../.env.local", import.meta.url));
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
@@ -31,7 +32,7 @@ describe.skipIf(SKIP_DB_TESTS)("crunch-week YES reply against the local database
   const userIds: string[] = [];
 
   function deps(): SmsInboundDeps {
-    return { createAdmin: () => admin, appUrl: APP, provider: "simulator", llm: "mock" };
+    return { createAdmin: () => admin, appUrl: APP, provider: "simulator", llm: "mock", quota: () => allowAllQuota };
   }
 
   async function makeStudent(label: string): Promise<Student> {

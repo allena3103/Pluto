@@ -13,13 +13,12 @@ import pg from "pg";
 import { NOTES_BUCKET } from "@pluto/core/ingest";
 import type { PlutoDb } from "@pluto/core/context";
 import { loadLocalEnv, repoRoot, requireEnv } from "./lib/env";
+import { assertHostedPasswords, exampleValues, isLocalSupabaseUrl } from "./lib/hosted-guard";
 import { seedJudgeLectureFiles } from "./lib/seed-files";
 import { JUDGE_STUDENT_ID } from "./lib/seed-ids";
 
 const STATEMENT_TIMEOUT_MS = 30_000;
 const HTTP_TIMEOUT_MS = 15_000;
-/** The `.env.example` default. Fine on a laptop, refused anywhere else. */
-const LOCAL_DEFAULT_PASSWORD = "pluto-judge-local-1";
 
 function loadEnv(): void {
   if (process.argv.includes("--hosted")) {
@@ -70,10 +69,13 @@ export async function main(): Promise<void> {
   const dbUrl = requireEnv("SUPABASE_DB_URL");
   const email = requireEnv("JUDGE_STUDENT_EMAIL").trim();
   const password = requireEnv("JUDGE_STUDENT_PASSWORD");
-  const local = ["127.0.0.1", "localhost"].includes(new URL(url).hostname);
-  if (!local && password === LOCAL_DEFAULT_PASSWORD) {
-    throw new Error("seed:judge: set a real JUDGE_STUDENT_PASSWORD (PROD_JUDGE_STUDENT_PASSWORD in the secrets file) for a hosted project");
-  }
+  // Any .env.example password is public, so none may protect a hosted account.
+  assertHostedPasswords({
+    script: "seed:judge",
+    supabaseUrl: url,
+    passwords: { JUDGE_STUDENT_PASSWORD: password },
+    forbidden: exampleValues(repoRoot, ["DEMO_STUDENT_PASSWORD", "OTHER_STUDENT_PASSWORD", "JUDGE_STUDENT_PASSWORD"]),
+  });
 
   const sql = readFileSync(join(repoRoot, "scripts", "seed-judge.sql"), "utf8");
   const admin = adminClient(url);
@@ -108,7 +110,7 @@ export async function main(): Promise<void> {
 
   await clearJudgeStorage(admin);
   await seedJudgeLectureFiles(admin as PlutoDb);
-  console.log(`seed:judge: done (${email}, ${local ? "local" : new URL(url).hostname})`);
+  console.log(`seed:judge: done (${email}, ${isLocalSupabaseUrl(url) ? "local" : new URL(url).hostname})`);
 }
 
 const invokedDirectly = process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
