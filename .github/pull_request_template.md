@@ -1,19 +1,22 @@
 ## Summary
 
-## Build step and contract items touched
+What changed and why.
+
+## Contract items touched
+
+None, or the MCP tools, endpoints or tables this changes (`docs/plan.md` and `contract.ts` updated together).
 
 ## Checks (real output tails)
 - typecheck:
 - lint:
 - test:
-- smoke (if it exists):
+- smoke:
 
-## Merge gate (for grokbot)
-- [ ] CI `check` is green on the latest commit
-- [ ] Label `security-review`? If yes, fresh review verdict: `VERDICT: APPROVE` (link the review comment)
-- [ ] Only files this task owns were changed
+## Security
+- [ ] No secrets, `.env*` files, real course files or personal data in the diff
+- [ ] New tables have RLS on and are listed in `packages/core/test/db/rls.test.ts`
+- [ ] Touches auth, RLS, migrations, the service-role key, tokens or webhooks? Say so here so the reviewer looks closely
 
-Do not merge while CI is red or a `security-review` PR lacks an APPROVE verdict.
+## How to test
 
-## How to UI-test (for grokbot)
-Preview URL, login (`demo@pluto.test`), clicks, and expected result.
+Steps in local mock mode (`demo@pluto.test`), and the expected result.
