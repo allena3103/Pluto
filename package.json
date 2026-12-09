@@ -12,7 +12,8 @@
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present && tsc -p scripts/tsconfig.json",
     "lint": "npm run lint --workspaces --if-present && eslint scripts",
-    "test": "npm run test --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present && npm run test:scripts",
+    "test:scripts": "vitest run --dir scripts",
     "smoke": "tsx scripts/smoke/index.ts",
     "env:local": "node scripts/env-local.mjs",
     "seed": "tsx scripts/seed.ts",
