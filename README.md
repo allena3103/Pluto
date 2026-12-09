@@ -42,7 +42,7 @@ packages/mcp/      MCP tools, prompts and auth
 supabase/          Migrations, RLS, seed
 scripts/           Env setup, seeding, smoke and e2e tests
 seed/              Synthetic lecture PDFs
-docs/plan.md       Contract, data model and decision log
+docs/plan.md       Contract and data model
 ```
 
 **Stack:** Next.js, Tailwind and shadcn/ui, Supabase (Auth, Postgres full-text search, Storage), the TypeScript MCP SDK, Google Gemini, Sendblue, zod, Vitest and GitHub Actions.
@@ -75,7 +75,14 @@ Sign in as `demo@pluto.test` with password `pluto-demo-local-1`. See `.env.examp
 - Canvas tokens are encrypted with AES-256-GCM. Magic-link and phone-link codes are stored only as hashes.
 - The service-role key is used only in server routes that first verify a secret, signature or token.
 - The agent treats all tool output as untrusted data, and only cites pages that tools returned.
+- Model calls have daily limits per student, per IP for the shared demo account, and in total, kept in Postgres so they hold across serverless instances.
 
-## How it was built
+Found a security problem? Please report it privately; see [SECURITY.md](SECURITY.md).
 
-Pluto was built during the hackathon by a team of AI coding agents (Claude and Cursor). A director agent planned the work and owned the contract, coders each worked in their own git worktree, and fresh reviewers checked every security-sensitive PR before it merged. The briefs, plans and reports are in `orchestrations/`.
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). You don't need any API keys.
+
+## License
+
+[MIT](LICENSE)
