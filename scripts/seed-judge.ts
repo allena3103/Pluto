@@ -13,7 +13,7 @@ import pg from "pg";
 import { NOTES_BUCKET } from "@pluto/core/ingest";
 import type { PlutoDb } from "@pluto/core/context";
 import { loadLocalEnv, repoRoot, requireEnv } from "./lib/env";
-import { assertHostedPasswords, exampleValues } from "./lib/hosted-guard";
+import { assertHostedPasswords, exampleValues, isLocalSupabaseUrl } from "./lib/hosted-guard";
 import { seedJudgeLectureFiles } from "./lib/seed-files";
 import { JUDGE_STUDENT_ID } from "./lib/seed-ids";
 
@@ -110,7 +110,7 @@ export async function main(): Promise<void> {
 
   await clearJudgeStorage(admin);
   await seedJudgeLectureFiles(admin as PlutoDb);
-  console.log(`seed:judge: done (${email}, ${local ? "local" : new URL(url).hostname})`);
+  console.log(`seed:judge: done (${email}, ${isLocalSupabaseUrl(url) ? "local" : new URL(url).hostname})`);
 }
 
 const invokedDirectly = process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
