@@ -1,0 +1,1139 @@
+{
+  "label": "baseline",
+  "ranAt": "2026-12-23T16:13:03.931Z",
+  "gitCommit": "82062af3a7f18994cb32141911da9164b124bfe3",
+  "questionsSha256": "64c7067972d14b7d06bfd602bcb5f3dd26ca3e53bfd0531875e7dae08af1661d",
+  "dataset": {
+    "pages": 10032,
+    "md5": "ec44872d9fbf0e7ce55b40ee29b93ae9"
+  },
+  "searchFunctionMd5": "f13c8a877910aa390147b8e3ccdf556f",
+  "settings": {
+    "limit": 10,
+    "passes": 5
+  },
+  "machine": {
+    "os": "Windows_NT 10.0.26300",
+    "cpu": "Intel(R) Core(TM) i7-10610U CPU @ 1.80GHz",
+    "cores": 8,
+    "memoryGb": 16,
+    "node": "v24.17.0",
+    "postgres": "17.11"
+  },
+  "splits": {
+    "dev": {
+      "score": {
+        "questions": 20,
+        "top1": 2,
+        "top3": 2,
+        "noResult": 15
+      },
+      "latency": {
+        "session": {
+          "calls": 100,
+          "medianMs": 662.5,
+          "p95Ms": 1142.7,
+          "maxMs": 1846.1
+        },
+        "serviceRole": {
+          "calls": 100,
+          "medianMs": 17,
+          "p95Ms": 33.9,
+          "maxMs": 118.2
+        }
+      },
+      "results": [
+        {
+          "id": "d01",
+          "file": "hist105-week1-printing-and-reformation.pdf",
+          "page": 1,
+          "question": "Who printed the Bible with movable type?",
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 1: Printing and the Reformation",
+            "page": 1
+          }
+        },
+        {
+          "id": "d02",
+          "file": "hist105-week1-printing-and-reformation.pdf",
+          "page": 2,
+          "question": "Why did Luther's criticism of the church spread so quickly?",
+          "rank": null,
+          "hits": 1,
+          "top": {
+            "title": "Week 1: Imperial taxation",
+            "page": 11
+          }
+        },
+        {
+          "id": "d03",
+          "file": "hist105-week2-columbian-exchange.pdf",
+          "page": 2,
+          "question": "Which crops came from the Americas and let people in Europe eat more?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d04",
+          "file": "hist105-week2-columbian-exchange.pdf",
+          "page": 4,
+          "question": "How did silver link Asia, Europe and the Americas?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d05",
+          "file": "hist105-week3-scientific-revolution.pdf",
+          "page": 1,
+          "question": "What was so new about the model Copernicus proposed?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d06",
+          "file": "hist105-week3-scientific-revolution.pdf",
+          "page": 3,
+          "question": "What's the difference between how Bacon and Descartes thought science should work?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d07",
+          "file": "hist105-week4-enlightenment.pdf",
+          "page": 2,
+          "question": "What did Hobbes and Locke disagree about?",
+          "rank": null,
+          "hits": 4,
+          "top": {
+            "title": "Week 1: Constitutional design",
+            "page": 4
+          }
+        },
+        {
+          "id": "d08",
+          "file": "hist105-week4-enlightenment.pdf",
+          "page": 3,
+          "question": "Why did Montesquieu want to split up the government?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d09",
+          "file": "hist105-week5-french-revolution.pdf",
+          "page": 2,
+          "question": "What rights did the revolution give ordinary French people in 1789?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d10",
+          "file": "hist105-week5-french-revolution.pdf",
+          "page": 4,
+          "question": "What did Napoleon's legal code actually do?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d11",
+          "file": "hist105-week6-industrial-revolution.pdf",
+          "page": 2,
+          "question": "Why was Watt's engine better than the older ones?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d12",
+          "file": "hist105-week6-industrial-revolution.pdf",
+          "page": 4,
+          "question": "Who were the Luddites and what were they angry about?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d13",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 1,
+          "question": "Why is respiration with oxygen so much better than without it?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d14",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 2,
+          "question": "How does a cell make energy without oxygen?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d15",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 3,
+          "question": "What happens in the citric acid cycle?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d16",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 4,
+          "question": "What does ATP synthase do?",
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 5: Cellular Respiration",
+            "page": 4
+          }
+        },
+        {
+          "id": "d17",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 1,
+          "question": "What does a sampling distribution actually show?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d18",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 2,
+          "question": "How do you work out the standard error?",
+          "rank": null,
+          "hits": 10,
+          "top": {
+            "title": "Week 3: Hypothesis testing",
+            "page": 8
+          }
+        },
+        {
+          "id": "d19",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 3,
+          "question": "Why can we use normal methods even when the population is skewed?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "d20",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 4,
+          "question": "Where does the 1.96 come from?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        }
+      ]
+    },
+    "heldOut": {
+      "score": {
+        "questions": 40,
+        "top1": 1,
+        "top3": 1,
+        "noResult": 37
+      },
+      "latency": {
+        "session": {
+          "calls": 200,
+          "medianMs": 763.5,
+          "p95Ms": 988.7,
+          "maxMs": 1666.1
+        },
+        "serviceRole": {
+          "calls": 200,
+          "medianMs": 17.2,
+          "p95Ms": 29.8,
+          "maxMs": 41.9
+        }
+      },
+      "results": [
+        {
+          "id": "h01",
+          "file": "hist105-week1-printing-and-reformation.pdf",
+          "page": 1,
+          "question": "Why did books get so much cheaper in the 1400s?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h02",
+          "file": "hist105-week1-printing-and-reformation.pdf",
+          "page": 2,
+          "question": "What was Martin Luther upset about when he posted his complaints in 1517?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h03",
+          "file": "hist105-week1-printing-and-reformation.pdf",
+          "page": 3,
+          "question": "Under the 1555 religious settlement, who got to decide which faith a region followed?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h04",
+          "file": "hist105-week1-printing-and-reformation.pdf",
+          "page": 4,
+          "question": "How did the Catholic Church respond to Protestantism?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h05",
+          "file": "hist105-week2-columbian-exchange.pdf",
+          "page": 1,
+          "question": "Which historian came up with the phrase \"Columbian Exchange\"?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h06",
+          "file": "hist105-week2-columbian-exchange.pdf",
+          "page": 2,
+          "question": "How did New World foods help the population of Europe grow?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h07",
+          "file": "hist105-week2-columbian-exchange.pdf",
+          "page": 3,
+          "question": "What disease wiped out so many native people in the Caribbean after Columbus arrived?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h08",
+          "file": "hist105-week2-columbian-exchange.pdf",
+          "page": 4,
+          "question": "Where did Spain get the silver it used to buy goods from China?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h09",
+          "file": "hist105-week3-scientific-revolution.pdf",
+          "page": 1,
+          "question": "Who first argued that the planets go around the sun?",
+          "rank": null,
+          "hits": 2,
+          "top": {
+            "title": "Week 4: Solubility",
+            "page": 1
+          }
+        },
+        {
+          "id": "h10",
+          "file": "hist105-week3-scientific-revolution.pdf",
+          "page": 2,
+          "question": "What did Galileo discover with his telescope?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h11",
+          "file": "hist105-week3-scientific-revolution.pdf",
+          "page": 3,
+          "question": "What was Bacon's approach to building scientific knowledge?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h12",
+          "file": "hist105-week3-scientific-revolution.pdf",
+          "page": 4,
+          "question": "How did Newton explain why things fall and why planets stay in orbit?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h13",
+          "file": "hist105-week4-enlightenment.pdf",
+          "page": 1,
+          "question": "What did Kant mean when he told people to think for themselves?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h14",
+          "file": "hist105-week4-enlightenment.pdf",
+          "page": 2,
+          "question": "According to Locke, when are citizens allowed to overthrow their rulers?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h15",
+          "file": "hist105-week4-enlightenment.pdf",
+          "page": 3,
+          "question": "Who came up with checks and balances between branches of government?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h16",
+          "file": "hist105-week4-enlightenment.pdf",
+          "page": 4,
+          "question": "How did Enlightenment ideas get around if the censors kept shutting them down?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h17",
+          "file": "hist105-week5-french-revolution.pdf",
+          "page": 1,
+          "question": "Why did Louis XVI have to summon the Estates-General?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h18",
+          "file": "hist105-week5-french-revolution.pdf",
+          "page": 2,
+          "question": "What happened on Bastille Day?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h19",
+          "file": "hist105-week5-french-revolution.pdf",
+          "page": 3,
+          "question": "Who was running France during the Reign of Terror?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h20",
+          "file": "hist105-week5-french-revolution.pdf",
+          "page": 4,
+          "question": "How did Napoleon come to power?",
+          "rank": null,
+          "hits": 1,
+          "top": {
+            "title": "Week 6: The cold war",
+            "page": 14
+          }
+        },
+        {
+          "id": "h21",
+          "file": "hist105-week6-industrial-revolution.pdf",
+          "page": 1,
+          "question": "Why did industrialization start in Britain instead of somewhere else?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h22",
+          "file": "hist105-week6-industrial-revolution.pdf",
+          "page": 2,
+          "question": "What did James Watt change about the steam engine?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h23",
+          "file": "hist105-week6-industrial-revolution.pdf",
+          "page": 3,
+          "question": "What was life like for workers in the early factories?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h24",
+          "file": "hist105-week6-industrial-revolution.pdf",
+          "page": 4,
+          "question": "Why were some workers smashing up machines in the early 1800s?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h25",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 1,
+          "question": "How much ATP does a cell get out of one sugar molecule when oxygen is available?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h26",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 1,
+          "question": "What are the main stages of breaking down glucose for energy?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h27",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 2,
+          "question": "Where in the cell does glycolysis happen?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h28",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 2,
+          "question": "What do you end up with after glucose gets split in half?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h29",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 3,
+          "question": "Where does the CO2 we exhale come from?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h30",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 3,
+          "question": "What does the Krebs cycle produce?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h31",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 4,
+          "question": "How does the electron transport chain end up making ATP?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h32",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 4,
+          "question": "What is the hydrogen ion gradient in mitochondria for?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h33",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 1,
+          "question": "What's the difference between a parameter and a statistic?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h34",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 1,
+          "question": "If I took lots of samples and plotted all their averages, what would that be called?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h35",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 2,
+          "question": "How many more people do I need to survey to cut my standard error in half?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h36",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 2,
+          "question": "Is standard error the same thing as standard deviation?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h37",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 3,
+          "question": "When is it okay to assume the averages follow a bell curve?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h38",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 3,
+          "question": "How big does a sample have to be for the central limit theorem to work?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "h39",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 4,
+          "question": "How do I calculate a 95% confidence interval?",
+          "rank": 1,
+          "hits": 2,
+          "top": {
+            "title": "Week 6: Sampling Distributions",
+            "page": 4
+          }
+        },
+        {
+          "id": "h40",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 4,
+          "question": "What does being 95% confident actually mean?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        }
+      ]
+    },
+    "keywords": {
+      "score": {
+        "questions": 32,
+        "top1": 32,
+        "top3": 32,
+        "noResult": 0
+      },
+      "latency": {
+        "session": {
+          "calls": 160,
+          "medianMs": 583.5,
+          "p95Ms": 813.7,
+          "maxMs": 1127.5
+        },
+        "serviceRole": {
+          "calls": 160,
+          "medianMs": 18.1,
+          "p95Ms": 30.1,
+          "maxMs": 40.6
+        }
+      },
+      "results": [
+        {
+          "id": "k:hist105-week1-printing-and-reformation.pdf#1",
+          "question": "Gutenberg Mainz movable type",
+          "file": "hist105-week1-printing-and-reformation.pdf",
+          "page": 1,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 1: Printing and the Reformation",
+            "page": 1
+          }
+        },
+        {
+          "id": "k:hist105-week1-printing-and-reformation.pdf#2",
+          "question": "Ninety-five Theses Wittenberg indulgences",
+          "file": "hist105-week1-printing-and-reformation.pdf",
+          "page": 2,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 1: Printing and the Reformation",
+            "page": 2
+          }
+        },
+        {
+          "id": "k:hist105-week1-printing-and-reformation.pdf#3",
+          "question": "Peace of Augsburg cuius regio",
+          "file": "hist105-week1-printing-and-reformation.pdf",
+          "page": 3,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 1: Printing and the Reformation",
+            "page": 3
+          }
+        },
+        {
+          "id": "k:hist105-week1-printing-and-reformation.pdf#4",
+          "question": "Council of Trent seminaries",
+          "file": "hist105-week1-printing-and-reformation.pdf",
+          "page": 4,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 1: Printing and the Reformation",
+            "page": 4
+          }
+        },
+        {
+          "id": "k:hist105-week2-columbian-exchange.pdf#1",
+          "question": "Alfred Crosby coined Columbian Exchange",
+          "file": "hist105-week2-columbian-exchange.pdf",
+          "page": 1,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 2: The Columbian Exchange",
+            "page": 1
+          }
+        },
+        {
+          "id": "k:hist105-week2-columbian-exchange.pdf#2",
+          "question": "potatoes maize calorie yields",
+          "file": "hist105-week2-columbian-exchange.pdf",
+          "page": 2,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 2: The Columbian Exchange",
+            "page": 2
+          }
+        },
+        {
+          "id": "k:hist105-week2-columbian-exchange.pdf#3",
+          "question": "smallpox Hispaniola epidemics",
+          "file": "hist105-week2-columbian-exchange.pdf",
+          "page": 3,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 2: The Columbian Exchange",
+            "page": 3
+          }
+        },
+        {
+          "id": "k:hist105-week2-columbian-exchange.pdf#4",
+          "question": "Potosi silver Manila",
+          "file": "hist105-week2-columbian-exchange.pdf",
+          "page": 4,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 2: The Columbian Exchange",
+            "page": 4
+          }
+        },
+        {
+          "id": "k:hist105-week3-scientific-revolution.pdf#1",
+          "question": "Copernicus Revolutions Heavenly Spheres",
+          "file": "hist105-week3-scientific-revolution.pdf",
+          "page": 1,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 3: The Scientific Revolution",
+            "page": 1
+          }
+        },
+        {
+          "id": "k:hist105-week3-scientific-revolution.pdf#2",
+          "question": "Galileo telescope moons Jupiter",
+          "file": "hist105-week3-scientific-revolution.pdf",
+          "page": 2,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 3: The Scientific Revolution",
+            "page": 2
+          }
+        },
+        {
+          "id": "k:hist105-week3-scientific-revolution.pdf#3",
+          "question": "Francis Bacon Novum Organum induction",
+          "file": "hist105-week3-scientific-revolution.pdf",
+          "page": 3,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 3: The Scientific Revolution",
+            "page": 3
+          }
+        },
+        {
+          "id": "k:hist105-week3-scientific-revolution.pdf#4",
+          "question": "Newton Principia universal gravitation",
+          "file": "hist105-week3-scientific-revolution.pdf",
+          "page": 4,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 3: The Scientific Revolution",
+            "page": 4
+          }
+        },
+        {
+          "id": "k:hist105-week4-enlightenment.pdf#1",
+          "question": "Kant Sapere aude",
+          "file": "hist105-week4-enlightenment.pdf",
+          "page": 1,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 4: The Enlightenment",
+            "page": 1
+          }
+        },
+        {
+          "id": "k:hist105-week4-enlightenment.pdf#2",
+          "question": "Locke Two Treatises trust property",
+          "file": "hist105-week4-enlightenment.pdf",
+          "page": 2,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 4: The Enlightenment",
+            "page": 2
+          }
+        },
+        {
+          "id": "k:hist105-week4-enlightenment.pdf#3",
+          "question": "Montesquieu Spirit of the Laws separation",
+          "file": "hist105-week4-enlightenment.pdf",
+          "page": 3,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 4: The Enlightenment",
+            "page": 3
+          }
+        },
+        {
+          "id": "k:hist105-week4-enlightenment.pdf#4",
+          "question": "Diderot d'Alembert Encyclopedie",
+          "file": "hist105-week4-enlightenment.pdf",
+          "page": 4,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 4: The Enlightenment",
+            "page": 4
+          }
+        },
+        {
+          "id": "k:hist105-week5-french-revolution.pdf#1",
+          "question": "Estates-General Versailles debt crisis",
+          "file": "hist105-week5-french-revolution.pdf",
+          "page": 1,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 5: The French Revolution",
+            "page": 1
+          }
+        },
+        {
+          "id": "k:hist105-week5-french-revolution.pdf#2",
+          "question": "stormed Bastille feudal privileges",
+          "file": "hist105-week5-french-revolution.pdf",
+          "page": 2,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 5: The French Revolution",
+            "page": 2
+          }
+        },
+        {
+          "id": "k:hist105-week5-french-revolution.pdf#3",
+          "question": "Committee of Public Safety Robespierre Thermidor",
+          "file": "hist105-week5-french-revolution.pdf",
+          "page": 3,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 5: The French Revolution",
+            "page": 3
+          }
+        },
+        {
+          "id": "k:hist105-week5-french-revolution.pdf#4",
+          "question": "Napoleon Brumaire Civil Code",
+          "file": "hist105-week5-french-revolution.pdf",
+          "page": 4,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 5: The French Revolution",
+            "page": 4
+          }
+        },
+        {
+          "id": "k:hist105-week6-industrial-revolution.pdf#1",
+          "question": "coal navigable water labour-saving machines",
+          "file": "hist105-week6-industrial-revolution.pdf",
+          "page": 1,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 6: The Industrial Revolution",
+            "page": 1
+          }
+        },
+        {
+          "id": "k:hist105-week6-industrial-revolution.pdf#2",
+          "question": "James Watt separate condenser",
+          "file": "hist105-week6-industrial-revolution.pdf",
+          "page": 2,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 6: The Industrial Revolution",
+            "page": 2
+          }
+        },
+        {
+          "id": "k:hist105-week6-industrial-revolution.pdf#3",
+          "question": "Arkwright Cromford spinning mill",
+          "file": "hist105-week6-industrial-revolution.pdf",
+          "page": 3,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 6: The Industrial Revolution",
+            "page": 3
+          }
+        },
+        {
+          "id": "k:hist105-week6-industrial-revolution.pdf#4",
+          "question": "Luddites stocking frames Nottinghamshire",
+          "file": "hist105-week6-industrial-revolution.pdf",
+          "page": 4,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 6: The Industrial Revolution",
+            "page": 4
+          }
+        },
+        {
+          "id": "k:bio151-week5-cellular-respiration.pdf#1",
+          "question": "aerobic respiration ATP per glucose",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 1,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 5: Cellular Respiration",
+            "page": 1
+          }
+        },
+        {
+          "id": "k:bio151-week5-cellular-respiration.pdf#2",
+          "question": "glycolysis cytosol pyruvate",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 2,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 5: Cellular Respiration",
+            "page": 2
+          }
+        },
+        {
+          "id": "k:bio151-week5-cellular-respiration.pdf#3",
+          "question": "Krebs cycle mitochondrial matrix",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 3,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 5: Cellular Respiration",
+            "page": 3
+          }
+        },
+        {
+          "id": "k:bio151-week5-cellular-respiration.pdf#4",
+          "question": "ATP synthase proton gradient chemiosmosis",
+          "file": "bio151-week5-cellular-respiration.pdf",
+          "page": 4,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 5: Cellular Respiration",
+            "page": 4
+          }
+        },
+        {
+          "id": "k:stat240-week6-sampling-distributions.pdf#1",
+          "question": "sampling distribution statistic all possible samples",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 1,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 6: Sampling Distributions",
+            "page": 1
+          }
+        },
+        {
+          "id": "k:stat240-week6-sampling-distributions.pdf#2",
+          "question": "standard error square root sample size",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 2,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 6: Sampling Distributions",
+            "page": 2
+          }
+        },
+        {
+          "id": "k:stat240-week6-sampling-distributions.pdf#3",
+          "question": "central limit theorem approximately normal",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 3,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 6: Sampling Distributions",
+            "page": 3
+          }
+        },
+        {
+          "id": "k:stat240-week6-sampling-distributions.pdf#4",
+          "question": "confidence interval 1.96 standard errors",
+          "file": "stat240-week6-sampling-distributions.pdf",
+          "page": 4,
+          "rank": 1,
+          "hits": 1,
+          "top": {
+            "title": "Week 6: Sampling Distributions",
+            "page": 4
+          }
+        }
+      ]
+    },
+    "unanswerable": {
+      "score": {
+        "questions": 10,
+        "top1": 0,
+        "top3": 0,
+        "noResult": 10
+      },
+      "latency": {
+        "session": {
+          "calls": 50,
+          "medianMs": 520.3,
+          "p95Ms": 703.9,
+          "maxMs": 840.9
+        },
+        "serviceRole": {
+          "calls": 50,
+          "medianMs": 17.2,
+          "p95Ms": 28.3,
+          "maxMs": 29.6
+        }
+      },
+      "results": [
+        {
+          "id": "u01",
+          "question": "What caused the fall of the Berlin Wall?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "u02",
+          "question": "How does photosynthesis work?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "u03",
+          "question": "Who won the Battle of Gettysburg?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "u04",
+          "question": "How do I run a chi-square test?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "u05",
+          "question": "What did Voltaire think about religious tolerance?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "u06",
+          "question": "What is the difference between mitosis and meiosis?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "u07",
+          "question": "When did the Black Death reach England?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "u08",
+          "question": "How do I find the slope of a regression line?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "u09",
+          "question": "What does CRISPR do to DNA?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        },
+        {
+          "id": "u10",
+          "question": "What room is the midterm in?",
+          "rank": null,
+          "hits": 0,
+          "top": null
+        }
+      ]
+    }
+  }
+}
