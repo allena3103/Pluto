@@ -7,6 +7,8 @@ import { anonClient, createThrowawayUser, deleteUsers, must, serviceClient, type
 
 const RARE = "zanzibarquake"; // only on page 3 of the owner's first file (and on the bystander's page)
 const COMMON = "plutonotes"; // on every page
+// No page has every word of this question: "settled", "quarrel" and "near" are nowhere. Page 3 has the rest.
+const QUESTION = `Which treaty settled the quarrel between the port cities near ${RARE}?`;
 const PAGES = 55;
 
 interface Hit {
@@ -120,7 +122,69 @@ describe.skipIf(SKIP_DB_TESTS)("search_notes", () => {
 
   it("returns nothing for a query with no match or no terms", async () => {
     expect(await search(service, { p_student_id: owner!.id, p_query: "xylophonic nonexistentword" })).toEqual([]);
-    expect(await search(service, { p_student_id: owner!.id, p_query: "" })).toEqual([]);
+    for (const query of ["", "   ", "what is the", "?!... -- ()", "'", "\\", "\"\"", "&|!:*<->"]) {
+      expect(await search(service, { p_student_id: owner!.id, p_query: query }), query).toEqual([]);
+    }
+  });
+
+  it("finds the right page for a full question when some of its words are not on the page", async () => {
+    for (const client of [service, owner!.client]) {
+      const hits = await search(client, { p_student_id: owner!.id, p_query: QUESTION });
+      expect([hits[0]?.file_id, hits[0]?.page_number]).toEqual([fileId, 3]);
+      expect(hits[0]!.snippet).toContain(`**${RARE}**`);
+    }
+  });
+
+  it("puts pages with every word above pages with some of them", async () => {
+    const hits = await search(service, { p_student_id: owner!.id, p_query: `${COMMON} enzymes` });
+    expect([hits[0]?.file_id, hits[0]?.page_number]).toEqual([secondFileId, 1]);
+    expect(hits).toHaveLength(10);
+    expect(hits[0]!.rank).toBeGreaterThan(1);
+    expect(hits.slice(1).every((h) => h.rank <= 1)).toBe(true);
+  });
+
+  it("ranks one rare word above several common ones", async () => {
+    // Every other page has three of these words; page 3 has only the rare one.
+    const hits = await search(service, { p_student_id: owner!.id, p_query: `background trade routes ${RARE} missingword` });
+    expect([hits[0]?.file_id, hits[0]?.page_number]).toEqual([fileId, 3]);
+  });
+
+  it("handles punctuation, quotes and dashes inside a question", async () => {
+    for (const query of [
+      `So... what's the "${RARE} treaty" -- and who (exactly) signed it?!`,
+      `${RARE}: treaty & signatures | parties <-> dates:* !?`,
+      `it's o'clock \\ C:\\temp\\${RARE} https://example.com/a?b=1&c='2' ${RARE}`,
+    ]) {
+      const hits = await search(service, { p_student_id: owner!.id, p_query: query });
+      expect([hits[0]?.file_id, hits[0]?.page_number], query).toEqual([fileId, 3]);
+    }
+  });
+
+  it("never returns a page with an excluded word", async () => {
+    expect(await search(service, { p_student_id: owner!.id, p_query: `treaty missingword -${RARE}` })).toEqual([]);
+    const others = await search(service, { p_student_id: owner!.id, p_query: `-${RARE}`, p_limit: 50 });
+    expect(others.some((h) => h.file_id === fileId && h.page_number === 3)).toBe(false);
+    expect(others.every((h) => typeof h.snippet === "string")).toBe(true);
+  });
+
+  it("keeps the course filter and the limit for partial matches", async () => {
+    const query = `${COMMON} missingword`;
+    const inSecond = await search(service, { p_student_id: owner!.id, p_query: query, p_course_id: secondCourseId });
+    expect(inSecond.map((h) => h.file_id)).toEqual([secondFileId]);
+    expect(await search(service, { p_student_id: owner!.id, p_query: query, p_limit: 1000 })).toHaveLength(50);
+    expect(await search(service, { p_student_id: owner!.id, p_query: query, p_limit: 0 })).toHaveLength(1);
+  });
+
+  it("never shows another student's pages for a full question", async () => {
+    // The bystander's page also has the rare word, so a missing filter would surface it.
+    for (const client of [service, owner!.client]) {
+      const mine = await search(client, { p_student_id: owner!.id, p_query: QUESTION, p_limit: 50 });
+      expect(mine.length).toBeGreaterThan(0);
+      expect(mine.every((h) => h.course_id === courseId || h.course_id === secondCourseId)).toBe(true);
+    }
+    // A signed-in student asking for someone else's id gets nothing (RLS), even for partial matches.
+    expect(await search(bystander!.client, { p_student_id: owner!.id, p_query: QUESTION, p_limit: 50 })).toEqual([]);
+    expect(await search(service, { p_student_id: OTHER_STUDENT_ID, p_query: `${RARE} missingword` })).toEqual([]);
   });
 
   it("anonymous callers cannot execute it", async () => {
