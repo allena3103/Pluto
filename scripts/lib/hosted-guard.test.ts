@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assertHostedPasswords, exampleValues, isLocalSupabaseUrl } from "./hosted-guard";
+import { assertHostedPasswords, assertLocalSupabase, exampleValues, isLocalSupabaseUrl } from "./hosted-guard";
 import { repoRoot } from "./env";
 
 const NAMES = ["DEMO_STUDENT_PASSWORD", "OTHER_STUDENT_PASSWORD", "JUDGE_STUDENT_PASSWORD"] as const;
@@ -16,6 +16,14 @@ describe("hosted seed guard", () => {
     expect(isLocalSupabaseUrl("http://127.0.0.1:54321")).toBe(true);
     expect(isLocalSupabaseUrl("http://localhost:54321")).toBe(true);
     expect(isLocalSupabaseUrl(HOSTED)).toBe(false);
+  });
+
+  it("stops a local-only script when the API or the database is hosted, without echoing the password", () => {
+    const localDb = "postgresql://postgres:postgres@127.0.0.1:54322/postgres";
+    const hostedDb = "postgresql://postgres:hunter2-secret@db.abcdefgh.supabase.co:5432/postgres";
+    expect(() => assertLocalSupabase("eval", ["http://127.0.0.1:54321", localDb])).not.toThrow();
+    expect(() => assertLocalSupabase("eval", [HOSTED, localDb])).toThrow(/local Supabase only/);
+    expect(() => assertLocalSupabase("eval", ["http://127.0.0.1:54321", hostedDb])).toThrow(/^(?!.*hunter2).*local Supabase only/);
   });
 
   it("allows the example passwords on the local stack", () => {
