@@ -50,8 +50,8 @@ function topicWords(message: string): string[] {
 }
 
 /**
- * `search_notes` uses websearch_to_tsquery, which ANDs every word, so a whole question rarely matches.
- * Keep the topic words and OR them; fall back to the raw message when nothing is left.
+ * Keep the topic words and OR them, so words like "explain" or "lecture" never decide the match;
+ * fall back to the raw message when nothing is left.
  */
 export function mockSearchQuery(message: string): string {
   const words = topicWords(message);

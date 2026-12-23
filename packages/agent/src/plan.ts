@@ -91,7 +91,7 @@ export async function runMockPlan(
   if (list.length === 0) return { text: planText(list) || EMPTY_REPLY_TEXT, citations: [] };
 
   // Notes for the first item, so the reply carries a citation (the host adds the link).
-  // `search_notes` ANDs words, so OR the title's topic words, then fall back to the course's notes.
+  // Search the title's topic words, then fall back to the course's notes.
   const first = list[0]!;
   const topic = first.title.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3).join(" or ");
   let citations: AgentResult["citations"] = [];

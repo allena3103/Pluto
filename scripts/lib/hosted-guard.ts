@@ -12,6 +12,14 @@ export function isLocalSupabaseUrl(url: string): boolean {
   return LOCAL_HOSTS.has(new URL(url).hostname);
 }
 
+/** Throws unless every URL (API or Postgres) points at this machine. For scripts that must never touch a hosted project. */
+export function assertLocalSupabase(script: string, urls: readonly string[]): void {
+  for (const url of urls) {
+    // The host only: a Postgres URL carries a password.
+    if (!isLocalSupabaseUrl(url)) throw new Error(`${script}: refusing to run against ${new URL(url).hostname}; local Supabase only`);
+  }
+}
+
 /** Reads the example values of the named variables from `.env.example`. */
 export function exampleValues(repoRoot: string, names: readonly string[]): Set<string> {
   const parsed = parse(readFileSync(join(repoRoot, ".env.example"), "utf8"));
